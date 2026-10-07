@@ -1,0 +1,38 @@
+@startuml E1_state_machine_Profile
+' Extension E1 - State Machine Diagram for the Profile entity
+skinparam dpi 160
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #EEF3FB
+  BorderColor #1F3864
+  ArrowColor #333333
+}
+
+[*] --> Private : candidate confirms CV draft (UC-4)
+
+state Private {
+}
+Private : not shown in search results (FR-PRO-01)
+
+state Published
+Published : entry / add to search results
+Published : exit / remove from search results within 60 s
+
+state Suspended
+Suspended : not shown in search results (FR-ADM-05)
+
+Private --> Published : publish [phone verified] (UC-6)
+Published --> Private : unpublish (UC-9)
+Published --> Published : edit details (UC-9)
+Private --> Private : edit details (UC-9)
+Private --> Suspended : account suspended (UC-21)
+Published --> Suspended : account suspended (UC-21)
+Private --> [*] : account deleted (UC-10)
+Published --> [*] : account deleted (UC-10)
+note bottom of Suspended
+  Lifting a suspension is not
+  specified yet (open issue).
+end note
+@enduml
